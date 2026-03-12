@@ -1,0 +1,191 @@
+.flow-menu-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.flow-menu {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.flow-menu-item {
+  position: relative;
+  overflow: hidden;
+  min-height: 122px;
+  border-top: 1px solid;
+}
+
+.flow-menu-item:first-child {
+  border-top: none;
+}
+
+.flow-menu-link {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  min-height: 122px;
+  padding: 1.4rem 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 320ms ease;
+}
+
+.flow-menu-index {
+  color: #9f9f9f;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 400;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.flow-menu-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.flow-menu-title {
+  color: #111111;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.flow-menu-description {
+  max-width: 54ch;
+  color: #6f6f6f;
+  font-family: "Roboto", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.flow-menu-marquee {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 101%, 0);
+  z-index: 3;
+}
+
+.flow-menu-marquee-inner-wrap {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.flow-menu-marquee-inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: fit-content;
+  will-change: transform;
+}
+
+.flow-menu-marquee-part {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.flow-menu-marquee-part span {
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  padding: 0 1rem;
+}
+
+.flow-menu-marquee-image {
+  width: 188px;
+  height: 72px;
+  margin: 0 1.2rem;
+  border-radius: 999px;
+  background-size: cover;
+  background-position: 50% 50%;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+}
+
+.flow-menu-item.is-active .flow-menu-index,
+.flow-menu-item.is-active .flow-menu-copy {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (max-width: 900px) {
+  .flow-menu-item,
+  .flow-menu-link {
+    min-height: 110px;
+  }
+
+  .flow-menu-link {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.15rem 0;
+  }
+
+  .flow-menu-description {
+    max-width: none;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .flow-menu-marquee-image {
+    width: 148px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 560px) {
+  .flow-menu-item,
+  .flow-menu-link {
+    min-height: 102px;
+  }
+
+  .flow-menu-link {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 1rem 0;
+  }
+
+  .flow-menu-index {
+    font-size: 0.88rem;
+  }
+
+  .flow-menu-title {
+    font-size: 1.18rem;
+  }
+
+  .flow-menu-description {
+    font-size: 0.88rem;
+  }
+
+  .flow-menu-marquee-part span {
+    font-size: 0.94rem;
+    padding: 0 0.7rem;
+  }
+
+  .flow-menu-marquee-image {
+    width: 120px;
+    height: 52px;
+    margin: 0 0.8rem;
+  }
+}

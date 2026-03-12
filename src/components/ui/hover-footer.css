@@ -1,0 +1,244 @@
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03), transparent 34%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.2) 0%, rgba(5, 5, 5, 0.44) 100%);
+  pointer-events: none;
+}
+
+.footer-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.site-footer-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 4.8rem 2.8rem 2rem;
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr 1fr;
+  gap: 2.4rem;
+  align-items: start;
+}
+
+.footer-brand {
+  max-width: 360px;
+}
+
+.footer-logo {
+  width: 180px;
+  height: auto;
+  display: block;
+}
+
+.footer-tagline {
+  margin: 1.1rem 0 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: "Roboto", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.footer-heading {
+  margin: 0 0 1rem;
+  color: #ffffff;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.footer-links,
+.footer-contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-link,
+.footer-contact-link,
+.footer-contact-text {
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  font-family: "Roboto", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  font-weight: 300;
+  transition: color 220ms ease;
+}
+
+.footer-link:hover,
+.footer-contact-link:hover {
+  color: #ffffff;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.footer-contact-item svg {
+  color: #ff5860;
+  flex: 0 0 auto;
+}
+
+.footer-discuss-wrap {
+  margin-top: 1.6rem;
+  display: inline-flex;
+}
+
+.site-footer-divider {
+  margin: 2.2rem 0 1.25rem;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-social-link {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 220ms ease, color 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.footer-social-link:hover {
+  transform: translateY(-1px);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer-copyright {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.44);
+  font-family: "Roboto", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.footer-hover-wrap {
+  position: relative;
+  z-index: 1;
+  height: 300px;
+  margin-top: -0.5rem;
+}
+
+.footer-hover-text {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-hover-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.footer-hover-base {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.14);
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 3.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  user-select: none;
+}
+
+.footer-hover-outline {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.2);
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 3.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  user-select: none;
+}
+
+.footer-hover-gradient {
+  fill: transparent;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 3.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  user-select: none;
+}
+
+@media (max-width: 1050px) {
+  .site-footer-inner {
+    padding: 4rem 2.2rem 1.8rem;
+  }
+
+  .site-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.6rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-footer-inner {
+    padding: 3.2rem 1.4rem 1.4rem;
+  }
+
+  .site-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .site-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-hover-wrap {
+    height: 190px;
+    margin-top: 0.25rem;
+  }
+
+  .footer-hover-base,
+  .footer-hover-outline,
+  .footer-hover-gradient {
+    font-size: 2.45rem;
+  }
+}

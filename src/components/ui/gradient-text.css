@@ -1,0 +1,79 @@
+.animated-gradient-text {
+  position: relative;
+  display: inline-flex;
+  max-width: fit-content;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.25rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.5s ease-out;
+  overflow: hidden;
+}
+
+.animated-gradient-text.with-border {
+  padding: 0.35rem 0.75rem;
+}
+
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gradient-overlay::before {
+  content: "";
+  position: absolute;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
+  background-color: #ffffff;
+  z-index: -1;
+}
+
+.text-content {
+  display: inline-block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-clip: text;
+  -webkit-background-clip: text;
+  white-space: nowrap;
+  transition:
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.text-base-layer {
+  position: relative;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.text-gradient-layer {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: saturate(0.95);
+  opacity: 0;
+  transform: translateY(2px);
+}
+
+.animated-gradient-text.is-hovered .text-base-layer {
+  opacity: 0;
+  transform: translateY(-2px);
+}
+
+.animated-gradient-text.is-hovered .text-gradient-layer {
+  filter: saturate(1.08);
+  opacity: 1;
+  transform: translateY(0);
+}
